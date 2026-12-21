@@ -1,59 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="23501" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-001">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-001">
     <device id="retina6_12" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23501"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
+        <!--Navigation Controller-->
         <scene sceneID="nav-scene">
             <objects>
                 <navigationController id="nav-001" sceneMemberID="viewController">
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-bar"/>
-                    <connections><segue destination="search-vc" kind="relationship" relationship="rootViewController" id="root-segue"/></connections>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-bar">
+                        <rect key="frame" x="0.0" y="59" width="393" height="54"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="search-vc" kind="relationship" relationship="rootViewController" id="root-segue"/>
+                    </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="nav-responder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="173" y="121"/>
         </scene>
+        <!--View Controller-->
         <scene sceneID="search-scene">
             <objects>
                 <viewController id="search-vc" customClass="ViewController" customModule="BuscaPelis_iOS" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="search-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <viewLayoutGuide key="safeArea" id="search-safe"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
-                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Buscador de películas" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="search-heading">
-                                <fontDescription type="boldSystem" pointSize="24"/>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Buscador de películas" textAlignment="natural" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="search-heading">
+                                <rect key="frame" x="16" y="129" width="361" height="20.333333333333343"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                 <nil key="highlightedColor"/>
                             </label>
-                            <textField opaque="NO" contentMode="scaleToFill" borderStyle="roundedRect" placeholder="Introduce título" textContentType="none" translatesAutoresizingMaskIntoConstraints="NO" id="search-field">
-                                <rect key="frame" x="16" y="128" width="270" height="42"/>
-                                <constraints><constraint firstAttribute="height" constant="44" id="field-height"/></constraints>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="Introduce título" translatesAutoresizingMaskIntoConstraints="NO" id="search-field">
+                                <rect key="frame" x="16" y="165" width="219" height="44"/>
+                                <constraints>
+                                    <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="219" id="WSY-ZW-3mT"/>
+                                    <constraint firstAttribute="height" constant="44" id="sWS-eJ-kiA"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
                                 <textInputTraits key="textInputTraits" returnKeyType="search"/>
                             </textField>
-                            <button opaque="NO" contentMode="scaleToFill" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="search-button">
-                                <rect key="frame" x="294" y="128" width="83" height="44"/>
-                                <constraints><constraint firstAttribute="width" constant="80" id="button-width"/></constraints>
+                            <button opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="249" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="search-button">
+                                <rect key="frame" x="243" y="172" width="134" height="30"/>
                                 <state key="normal" title="Buscar"/>
-                                <connections><action selector="searchTapped:" destination="search-vc" eventType="touchUpInside" id="search-action"/></connections>
+                                <connections>
+                                    <action selector="searchTapped:" destination="search-vc" eventType="touchUpInside" id="search-action"/>
+                                </connections>
                             </button>
-                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="singleLine" rowHeight="104" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="movie-table">
-                                <rect key="frame" x="16" y="188" width="361" height="630"/>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" rowHeight="104" estimatedRowHeight="-1" sectionHeaderHeight="28" sectionFooterHeight="28" translatesAutoresizingMaskIntoConstraints="NO" id="movie-table">
+                                <rect key="frame" x="16" y="226" width="361" height="592"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
                                     <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" reuseIdentifier="MovieCell" rowHeight="104" id="movie-cell" customClass="MovieCell" customModule="BuscaPelis_iOS" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50" width="361" height="104"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <tableViewCellContentView key="contentView" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="cell-content">
                                             <rect key="frame" x="0.0" y="0.0" width="361" height="104"/>
+                                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                             <subviews>
                                                 <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="cell-poster">
                                                     <rect key="frame" x="12" y="8" width="60" height="88"/>
-                                                    <constraints><constraint firstAttribute="width" constant="60" id="cell-poster-width"/><constraint firstAttribute="height" constant="88" id="cell-poster-height"/></constraints>
+                                                    <constraints>
+                                                        <constraint firstAttribute="height" constant="88" id="cell-poster-height"/>
+                                                        <constraint firstAttribute="width" constant="60" id="cell-poster-width"/>
+                                                    </constraints>
                                                 </imageView>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Título" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="cell-title"><fontDescription type="boldSystem" pointSize="17"/></label>
-                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Año" translatesAutoresizingMaskIntoConstraints="NO" id="cell-year"><fontDescription type="system" pointSize="15"/></label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Título" lineBreakMode="tailTruncation" numberOfLines="2" translatesAutoresizingMaskIntoConstraints="NO" id="cell-title">
+                                                    <rect key="frame" x="84" y="18" width="265" height="20.333333333333329"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                </label>
+                                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Año" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="cell-year">
+                                                    <rect key="frame" x="84" y="43.333333333333336" width="265" height="20.333333333333336"/>
+                                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                                </label>
                                             </subviews>
                                             <constraints>
                                                 <constraint firstItem="cell-poster" firstAttribute="leading" secondItem="cell-content" secondAttribute="leading" constant="12" id="cell-a"/>
@@ -76,16 +101,18 @@
                                 </prototypes>
                             </tableView>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="search-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
+                            <constraint firstItem="search-field" firstAttribute="top" secondItem="search-heading" secondAttribute="bottom" constant="15.666666666666657" id="4gW-4O-COl"/>
+                            <constraint firstItem="search-button" firstAttribute="leading" secondItem="search-field" secondAttribute="trailing" constant="8" id="LSx-nv-19j"/>
+                            <constraint firstItem="search-field" firstAttribute="leading" secondItem="search-heading" secondAttribute="leading" id="oGq-8Q-qsT"/>
+                            <constraint firstItem="search-field" firstAttribute="centerY" secondItem="search-button" secondAttribute="centerY" id="ofj-uC-gnn"/>
+                            <constraint firstItem="search-button" firstAttribute="trailing" secondItem="search-heading" secondAttribute="trailing" id="rWL-Is-5gv"/>
                             <constraint firstItem="search-heading" firstAttribute="top" secondItem="search-safe" secondAttribute="top" constant="16" id="search-a"/>
                             <constraint firstItem="search-heading" firstAttribute="leading" secondItem="search-safe" secondAttribute="leading" constant="16" id="search-b"/>
                             <constraint firstItem="search-heading" firstAttribute="trailing" secondItem="search-safe" secondAttribute="trailing" constant="-16" id="search-c"/>
-                            <constraint firstItem="search-field" firstAttribute="top" secondItem="search-heading" secondAttribute="bottom" constant="16" id="search-d"/>
-                            <constraint firstItem="search-field" firstAttribute="leading" secondItem="search-safe" secondAttribute="leading" constant="16" id="search-e"/>
-                            <constraint firstItem="search-button" firstAttribute="leading" secondItem="search-field" secondAttribute="trailing" constant="8" id="search-f"/>
-                            <constraint firstItem="search-button" firstAttribute="trailing" secondItem="search-safe" secondAttribute="trailing" constant="-16" id="search-g"/>
-                            <constraint firstItem="search-button" firstAttribute="centerY" secondItem="search-field" secondAttribute="centerY" id="search-h"/>
-                            <constraint firstItem="movie-table" firstAttribute="top" secondItem="search-field" secondAttribute="bottom" constant="16" id="search-i"/>
+                            <constraint firstItem="movie-table" firstAttribute="top" secondItem="search-field" secondAttribute="bottom" constant="17" id="search-i"/>
                             <constraint firstItem="movie-table" firstAttribute="leading" secondItem="search-safe" secondAttribute="leading" constant="16" id="search-j"/>
                             <constraint firstItem="movie-table" firstAttribute="trailing" secondItem="search-safe" secondAttribute="trailing" constant="-16" id="search-k"/>
                             <constraint firstItem="movie-table" firstAttribute="bottom" secondItem="search-safe" secondAttribute="bottom" id="search-l"/>
@@ -93,37 +120,63 @@
                     </view>
                     <navigationItem key="navigationItem" id="search-nav"/>
                     <connections>
-                        <outlet property="searchField" destination="search-field" id="outlet-search-field"/>
                         <outlet property="searchButton" destination="search-button" id="outlet-search-button"/>
+                        <outlet property="searchField" destination="search-field" id="outlet-search-field"/>
                         <outlet property="tableView" destination="movie-table" id="outlet-table"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="search-responder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="1049.6183206106871" y="119.71830985915494"/>
         </scene>
+        <!--Detail View Controller-->
         <scene sceneID="detail-scene">
             <objects>
                 <viewController id="detail-vc" customClass="DetailViewController" customModule="BuscaPelis_iOS" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="detail-view">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <viewLayoutGuide key="safeArea" id="detail-safe"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         <subviews>
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="detail-scroll">
-                                <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+                                <rect key="frame" x="0.0" y="113" width="393" height="705"/>
                                 <subviews>
                                     <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="detail-stack">
+                                        <rect key="frame" x="16" y="16" width="361" height="476.33333333333331"/>
                                         <subviews>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Título" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-title"><fontDescription type="boldSystem" pointSize="24"/></label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Año:" translatesAutoresizingMaskIntoConstraints="NO" id="detail-year"><fontDescription type="system" pointSize="17"/></label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Título" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-title">
+                                                <rect key="frame" x="0.0" y="0.0" width="361" height="20.333333333333332"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Año:" lineBreakMode="tailTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="detail-year">
+                                                <rect key="frame" x="0.0" y="32.333333333333343" width="361" height="20.333333333333329"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
                                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" translatesAutoresizingMaskIntoConstraints="NO" id="detail-poster">
-                                                <constraints><constraint firstAttribute="height" constant="250" id="detail-poster-height"/></constraints>
+                                                <rect key="frame" x="0.0" y="64.666666666666657" width="361" height="249.99999999999997"/>
+                                                <constraints>
+                                                    <constraint firstAttribute="height" constant="250" id="detail-poster-height"/>
+                                                </constraints>
                                             </imageView>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sinopsis:" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-plot"><fontDescription type="system" pointSize="17"/></label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Duración:" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-runtime"><fontDescription type="system" pointSize="17"/></label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Director:" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-director"><fontDescription type="system" pointSize="17"/></label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Género:" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-genre"><fontDescription type="system" pointSize="17"/></label>
-                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="País:" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-country"><fontDescription type="system" pointSize="17"/></label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Sinopsis:" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-plot">
+                                                <rect key="frame" x="0.0" y="326.66666666666669" width="361" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Duración:" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-runtime">
+                                                <rect key="frame" x="0.0" y="359" width="361" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Director:" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-director">
+                                                <rect key="frame" x="0.0" y="391.33333333333337" width="361" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="Género:" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-genre">
+                                                <rect key="frame" x="0.0" y="423.66666666666663" width="361" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
+                                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="País:" lineBreakMode="tailTruncation" numberOfLines="0" translatesAutoresizingMaskIntoConstraints="NO" id="detail-country">
+                                                <rect key="frame" x="0.0" y="456" width="361" height="20.333333333333314"/>
+                                                <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                            </label>
                                         </subviews>
                                     </stackView>
                                 </subviews>
@@ -136,6 +189,8 @@
                                 </constraints>
                             </scrollView>
                         </subviews>
+                        <viewLayoutGuide key="safeArea" id="detail-safe"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
                             <constraint firstItem="detail-scroll" firstAttribute="top" secondItem="detail-safe" secondAttribute="top" id="detail-f"/>
                             <constraint firstItem="detail-scroll" firstAttribute="leading" secondItem="detail-safe" secondAttribute="leading" id="detail-g"/>
@@ -145,18 +200,24 @@
                     </view>
                     <navigationItem key="navigationItem" id="detail-nav"/>
                     <connections>
-                        <outlet property="posterImageView" destination="detail-poster" id="detail-outlet-poster"/>
-                        <outlet property="titleLabel" destination="detail-title" id="detail-outlet-title"/>
-                        <outlet property="yearLabel" destination="detail-year" id="detail-outlet-year"/>
-                        <outlet property="plotLabel" destination="detail-plot" id="detail-outlet-plot"/>
-                        <outlet property="runtimeLabel" destination="detail-runtime" id="detail-outlet-runtime"/>
+                        <outlet property="countryLabel" destination="detail-country" id="detail-outlet-country"/>
                         <outlet property="directorLabel" destination="detail-director" id="detail-outlet-director"/>
                         <outlet property="genreLabel" destination="detail-genre" id="detail-outlet-genre"/>
-                        <outlet property="countryLabel" destination="detail-country" id="detail-outlet-country"/>
+                        <outlet property="plotLabel" destination="detail-plot" id="detail-outlet-plot"/>
+                        <outlet property="posterImageView" destination="detail-poster" id="detail-outlet-poster"/>
+                        <outlet property="runtimeLabel" destination="detail-runtime" id="detail-outlet-runtime"/>
+                        <outlet property="titleLabel" destination="detail-title" id="detail-outlet-title"/>
+                        <outlet property="yearLabel" destination="detail-year" id="detail-outlet-year"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="detail-responder" sceneMemberID="firstResponder"/>
             </objects>
+            <point key="canvasLocation" x="1883" y="120"/>
         </scene>
     </scenes>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
 </document>
